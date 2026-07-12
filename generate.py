@@ -638,6 +638,9 @@ def sitemap_xml(posts):
         loc = abs_url(f"posts/{p['slug']}.html")
         lastmod = f"<lastmod>{p['date']}</lastmod>" if p["date"] else ""
         urls.append(f"  <url><loc>{loc}</loc>{lastmod}</url>")
+    for page in sorted(Path("tools").glob("*/index.html")):
+        loc = abs_url(f"tools/{page.parent.name}/")
+        urls.append(f"  <url><loc>{esc(loc)}</loc></url>")
     body = "\n".join(urls)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -728,6 +731,8 @@ def build():
     (OUTPUT_DIR / "feed.xml").write_text(feed_xml(posts), encoding="utf-8")
     print("Built: index.html, style.css, code.css, theme.js, favicon.svg, og.svg")
     print("Built: sitemap.xml, robots.txt, feed.xml")
+
+    shutil.copytree("tools", OUTPUT_DIR / "tools")
 
     cname = Path("CNAME")
     if cname.exists():
