@@ -21,9 +21,9 @@ OUTPUT_DIR = Path("build")
 
 SITE_URL = "https://vedat.me"
 SITE_NAME = "Vedat Baday"
-SITE_DESCRIPTION = "Software engineer."
+SITE_DESCRIPTION = "software engineer. human @ fal.ai"
 SITE_TAGLINE = ""  # optional subtitle under the name on the home page
-JOB_TITLE = "Software engineer"
+JOB_TITLE = "human @ fal.ai"
 
 SOCIAL_LINKS = [
     ("github", "https://github.com/badayvedat"),
@@ -541,8 +541,11 @@ footer {
 """
 
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="20" fill="#141210"/>
-  <text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="64" fill="#f5f5f4">V</text>
+  <style>
+    path { fill: black; }
+    @media (prefers-color-scheme: dark) { path { fill: white; } }
+  </style>
+  <path d="M91 17H74L46 86H53ZM65 17H56L43 49L28 17H13L42 77Z"/>
 </svg>
 """
 
